@@ -40,15 +40,16 @@ Currently the project has duplicated logic for server(api/index.js) and for loca
 ---
 
 ### Why Last.fm?
-We use Last.fm because it provides a simple way to access your currently playing music from a variety of streaming platforms. Once you've linked your music service to Last.fm, this project can use the Last.fm API to generate the widget.
+I used Last.fm because it provides a simple way to access your currently playing music from a variety of streaming platforms. Once you've linked your music service to Last.fm, this project can use the Last.fm API to generate the widget.
 
 Last.fm officially supports services like Spotify and Apple Music. YouTube Music isn't officially supported, but it can still be used through well-documented community workarounds.
 
 ---
 
 ### Architecture
+```
 Music Player → Last.fm → Vercel API → SVG Widget → GitHub README
-
+```
 ---
 
 ## Requirements
@@ -75,10 +76,10 @@ Music Player → Last.fm → Vercel API → SVG Widget → GitHub README
 └── vercel.json
 ```
 
->`api/index.js` is the main file for the deployement (server side)
->`dev.js` is the local file for testing with local host
->`lastfm/lastfm.js` is the Last.fm API call file
->`theme/svg.js` is the theme file of how it should look like.
+>`api/index.js` is the main file for the deployement (server side) <br>
+>`dev.js` is the local file for testing with local host <br>
+>`lastfm/lastfm.js` is the Last.fm API call file <br>
+>`theme/svg.js` is the theme file of how it should look like. <br>
 
 ---
 
@@ -129,7 +130,7 @@ LASTFM_USER=YourUsernameHere
 ### Roadmap
 - ~~Set up http request~~
 - ~~Return a string~~
-- ~~Link last.fm api ~~
+- ~~Link last.fm api~~
 - ~~simple svg~~
 - Custom default album artwork
 - Cross-platform support (Windows)
