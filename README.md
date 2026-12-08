@@ -1,4 +1,8 @@
 # Github Now-Playing Widget with Last.fm
+
+> [!WARNING]  
+> Lastfm has changed it's API account policy on 1st of Dec, 2026 and that doesnt allow us to scrobble music anymore. An alternative of lastfm will be used.
+
 > [!CAUTION]
 > This project was tested on LINUX only. Local hosting should work on Windows or Mac but not tested till now.
 
