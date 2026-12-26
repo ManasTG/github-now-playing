@@ -1,18 +1,36 @@
 const USER = process.env.LISTENBRAINZ_USER;
 
-// Cache
 let cachedTrack = null;
 let cacheTime = 0;
 
 const CACHE_DURATION = 30 * 1000;
 
+async function fetchJson(url) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error(`ListenBrainz responded with ${response.status}`);
+    }
+
+    return response.json();
+}
+
+function formatTrack(listen, isPlaying) {
+    const metadata = listen?.track_metadata;
+
+    if (!metadata) return null;
+
+    return {
+        title: metadata.track_name || "Unknown Title",
+        artist: metadata.artist_name || "Unknown Artist",
+        album: metadata.release_name || "",
+        isPlaying,
+    };
+}
+
 export async function getCurrentTrack() {
 
-    // Cache hit
-    if (
-        cachedTrack &&
-        Date.now() - cacheTime < CACHE_DURATION
-    ) {
+    if (cachedTrack && Date.now() - cacheTime < CACHE_DURATION) {
         console.log("Using cache");
         return cachedTrack;
     }
@@ -20,44 +38,44 @@ export async function getCurrentTrack() {
     console.log("Fetching from ListenBrainz");
 
     try {
+        const username = encodeURIComponent(USER);
 
-        const apiUrl =
-        `https://api.listenbrainz.org/1/user/${encodeURIComponent(USER)}/playing-now`;
+        // 1. Check currently playing
+        const playingUrl =
+        `https://api.listenbrainz.org/1/user/${username}/playing-now`;
 
-        const response = await fetch(apiUrl);
+        const playingData = await fetchJson(playingUrl);
 
-        if (!response.ok) {
-            throw new Error(`ListenBrainz responded with ${response.status}`);
+        if (playingData.payload?.playing_now) {
+            const track = formatTrack(
+                playingData.payload.listens?.[0],
+                true
+            );
+
+            if (track) {
+                cachedTrack = track;
+                cacheTime = Date.now();
+                return track;
+            }
         }
 
-        const data = await response.json();
+        // 2. Nothing playing: fetch last completed listen
+        const recentUrl =
+        `https://api.listenbrainz.org/1/user/${username}/listens?count=1`;
 
-        const listen = data.payload?.listens?.[0];
+        const recentData = await fetchJson(recentUrl);
 
-        // Nothing currently playing
-        if (!listen || !data.payload?.playing_now) {
-            cachedTrack = null;
-            cacheTime = Date.now();
-            return null;
-        }
+        const lastListen = recentData.payload?.listens?.[0];
 
-        const metadata = listen.track_metadata;
+        const track = formatTrack(lastListen, false);
 
-        const currentTrack = {
-            title: metadata.track_name,
-            artist: metadata.artist_name,
-            album: metadata.release_name || "",
-            isPlaying: true,
-        };
-
-        cachedTrack = currentTrack;
+        cachedTrack = track;
         cacheTime = Date.now();
 
-        return currentTrack;
+        return track;
 
     } catch (err) {
-
-        console.error(err);
+        console.error("ListenBrainz error:", err);
 
         if (cachedTrack) {
             console.log("Returning cached track");
