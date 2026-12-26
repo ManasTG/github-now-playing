@@ -1,5 +1,5 @@
 
-import { getCurrentTrack } from "../listenbrainz/listenbrainz.js";
+import { getCurrentTrack } from "../listenBrainz/lsbz.js";
 import { generateSvg } from "../theme/svg.js";
 
 export default async function handler(req, res) {

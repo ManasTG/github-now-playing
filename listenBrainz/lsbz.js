@@ -1,6 +1,3 @@
-
-import "dotenv/config";
-
 const USER = process.env.LISTENBRAINZ_USER;
 
 // Cache
