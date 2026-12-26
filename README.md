@@ -146,3 +146,39 @@ LASTFM_USER=YourUsernameHere
 - Reducing setup friction
 
 ---
+
+
+### ListenBrainz
+```
+data
+└── payload
+    ├── playing_now
+    └── listens
+        └── [0]
+            └── track_metadata
+                ├── artist_name
+                └── track_name
+```
+
+```
+{
+    "payload": {
+        "count": 1,
+        "user_id": "your_username",
+        "playing_now": true,
+        "listens": [
+            {
+                "track_metadata": {
+                    "artist_name": "Rick Astley",
+                    "track_name": "Never Gonna Give You Up",
+                    "release_name": "Whenever You Need Somebody"
+                }
+            }
+        ]
+    }
+}
+```
+
+Switch index.js to index.py
+add caching timer to lsbz.py
+convert theme.js to html,css+js

@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #030712;
+    font-family: -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+}
+
+.player-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    width: 450px;
+    height: 120px;
+    padding: 20px;
+
+    border-radius: 8px;
+    border: 1px solid #374151;
+
+    background: linear-gradient(
+        135deg,
+        #0b1220,
+        #111827
+    );
+
+    color: white;
+}
+
+.album-art {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #ec4899 45%,
+        #3b82f6
+    );
+}
+
+.vinyl-disc {
+    position: relative;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #1f2937,
+        #111827 75%,
+        #030712
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.groove {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid;
+}
+
+.groove-1 {
+    width: 44px;
+    height: 44px;
+    border-color: #8b5cf6;
+    opacity: 0.7;
+}
+
+.groove-2 {
+    width: 34px;
+    height: 34px;
+    border-color: #ec4899;
+    opacity: 0.7;
+}
+
+.groove-3 {
+    width: 24px;
+    height: 24px;
+    border-color: #3b82f6;
+    opacity: 0.7;
+}
+
+.vinyl-center {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f9fafb;
+    border: 3px solid #111827;
+}
+
+.track-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+}
+
+.status-text {
+    color: #4ade80;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.player-card.offline .status-dot {
+    background: #9ca3af;
+}
+
+.player-card.offline .status-text {
+    color: #e5e7eb;
+}
+
+.player-card.offline .status-dot {
+    animation: none;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.player-card:not(.offline) .status-dot {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.track-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-artist {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #9ca3af;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.powered-by {
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
+
+    font-size: 10px;
+    font-weight: 500;
+    color: #4b5563;
+}
