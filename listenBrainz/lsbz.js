@@ -9,9 +9,8 @@ const CACHE_DURATION = 30 * 1000;
 
 async function fetchJson(url) {
     const response = await fetch(url, {
-        headers: {
-            "Authorization": LB_TOKEN
-        }
+        headers: LB_TOKEN ? { Authorization: `Token ${LB_TOKEN}` } : {},
+        signal: AbortSignal.timeout(5000),
     });
 
     if (!response.ok) {

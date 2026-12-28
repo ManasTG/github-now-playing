@@ -1,4 +1,3 @@
-
 function escapeXml(value) {
     return String(value ?? "")
     .replace(/&/g, "&amp;")
