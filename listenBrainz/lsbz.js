@@ -1,12 +1,18 @@
 const USER = process.env.LISTENBRAINZ_USER;
+const LB_TOKEN = process.env.LISTENBRAINZ_TOKEN;
 
 let cachedTrack = null;
 let cacheTime = 0;
 
 const CACHE_DURATION = 30 * 1000;
 
+
 async function fetchJson(url) {
-    const response = await fetch(url);
+    const response = await fetch(url, {
+        headers: {
+            "Authorization": LB_TOKEN
+        }
+    });
 
     if (!response.ok) {
         throw new Error(`ListenBrainz responded with ${response.status}`);
@@ -14,6 +20,7 @@ async function fetchJson(url) {
 
     return response.json();
 }
+
 
 function formatTrack(listen, isPlaying) {
     const metadata = listen?.track_metadata;
