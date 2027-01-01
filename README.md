@@ -1,20 +1,16 @@
-# Github Now-Playing Widget with Last.fm
+# Github Now-Playing Widget with ListenBrainz
 
-> [!WARNING]  
-> Lastfm has changed it's API account policy on 1st of Dec, 2026 and that doesnt allow us to scrobble music anymore. An alternative of lastfm will be used.
+> This widget was build upon Lastfm at first but was migrated towards ListenBrainz, because Lastfm introduced some policy changes on 1st Dec, 2026 where in free-tier a user cannot creater a new API key without upgrading to the paid version, hence the migration.
 
-> [!CAUTION]
-> This project was tested on LINUX only. Local hosting should work on Windows or Mac but not tested till now.
-
->✅ Supports YouTube Music, Spotify, and Apple Music (via Last.fm scrobbling).
+>✅ Supports YouTube Music, Spotify, and Apple Music (via ListenBrainz scrobbling).
 
 This side project was built to showcase my currently listening music on Github README files are static so we cannot just implement it as it is, we need a workaround.
 
-So, This project scrobbles music data form the musical platform of your liking using Last.fm (more on that later on). And then after deploying the project on vercel and adding it to your profile it would display the Now-Playing Music.
+So, This project scrobbles music data form the musical platform of your liking using ListenBrainz(more on that later on). And then after deploying the project on vercel and adding it to your profile it would display the Now-Playing Music.
 
-<img width="400" height="109" alt="Screencast_20260714_041830" src="https://github.com/user-attachments/assets/557a848c-6ff2-41b8-87ee-ad9d5f35e099" /> 
+<img width="400" height="109" src="./assets/nowPlaying.gif" /> 
 <br>
-<img width="400" height="109" alt="Screenshot_20260714_042238" src="https://github.com/user-attachments/assets/b23a8d05-935c-4cad-bbf4-b36791803d7c" />
+<img width="400" height="109" src="./assets/lastPlayed.png" />
 
 ---
 
@@ -23,7 +19,7 @@ So, This project scrobbles music data form the musical platform of your liking u
 - Shows your currently playing song
 - SVG-based widget
 - Serverless deployment with Vercel
-- Works with any service supported by Last.fm
+- Works with any service supported by ListenBrainz
 - GitHub README integration
 - Active and Inactive phase 
 - Active pulsating animation
@@ -32,10 +28,10 @@ So, This project scrobbles music data form the musical platform of your liking u
 
 ## How it works In-Depth
 
-I used Last.fm to get the API of the music I am currently listening to.
->Last.fm is a music analytics and social platform that acts like a fitness tracker for your music taste. It automatically tracks ("scrobbles") every song you listen to across streaming services like Spotify and Apple Music to build a personalized profile of your listening history, top artists, and musical trends.
+I used ListenBrainz to get the API of the music I am currently listening to.
+> ListenBrainz is an open-source music analytics and social platform that acts like a fitness tracker for your music taste. It automatically tracks ("scrobbles") every song you listen to across streaming services like Spotify, Apple Music, and Youtube Music (via extensions) to build a personalized profile of your listening history, top artists, and musical trends.
 
-We just need to link our music account to the Last.fm and it would start scroblling the music from which we can use the API (https://www.last.fm/api/account/create) to work around the issue.
+We just need to link our music account to the ListenBrainz and it would start scroblling the music from which we can use the API to work around the issue.
 
 Then deploy the project to a server. I chose Vercel because it's lightweight, free for small projects, and makes deploying serverless functions effortless.
 
@@ -43,23 +39,25 @@ Currently the project has duplicated logic for server(api/index.js) and for loca
 
 ---
 
-### Why Last.fm?
-I used Last.fm because it provides a simple way to access your currently playing music from a variety of streaming platforms. Once you've linked your music service to Last.fm, this project can use the Last.fm API to generate the widget.
+### Why ListenBrainz?
+I used ListenBrainz because it provides a simple way to access your currently playing music from a variety of streaming platforms, is free and open-source. Once you've linked your music service to ListenBrainz, this project can use the ListenBrainz API to generate the widget.
 
-Last.fm officially supports services like Spotify and Apple Music. YouTube Music isn't officially supported, but it can still be used through well-documented community workarounds.
+ListenBrainz officially supports Spotify. YouTube Music isn't officially supported, but it can still be used through well-documented community workarounds.
+
+ListenBrainz TOKEN is not really needed for the scrobbling but it increases the rate of requesting said API.
 
 ---
 
 ### Architecture
 ```
-Music Player → Last.fm → Vercel API → SVG Widget → GitHub README
+Music Player → ListenBrainz → Vercel API → SVG Widget → GitHub README
 ```
 ---
 
 ## Requirements
 - Node.js
-- Last.fm
-- Last.fm API Key
+- ListenBrainz Account
+- ListenBrainz API Key
 - Vercel account (for deployment)
 
 ---
@@ -69,20 +67,19 @@ Music Player → Last.fm → Vercel API → SVG Widget → GitHub README
 ├── api
 │   └── index.js
 ├── dev.js
-├── lastfm
-│   └── lastfm.js
+├── listenBrainz
+│   └── lsbz.js
 ├── package.json
 ├── package-lock.json
 ├── README.md
 ├── theme
-│   ├── svg_album.js
 │   └── svg.js
 └── vercel.json
 ```
 
 >`api/index.js` is the main file for the deployement (server side) <br>
->`dev.js` is the local file for testing with local host <br>
->`lastfm/lastfm.js` is the Last.fm API call file <br>
+>`dev.js` is the local file for testing with local host (depreceated, moving to api/index.js in future iteration)<br>
+>`listenBrainz/lsbz.js` is the ListenBrainz API call file <br>
 >`theme/svg.js` is the theme file of how it should look like. <br>
 
 ---
@@ -98,11 +95,11 @@ cd github-now-playing
 ```
 npm install
 ```
-4. Create Last.fm account and link your musical platform with it.
+4. Create ListenBrainz account and link your musical platform with it.
 5. Copy .env.example -> .env file and enter the info.
 ```
-LASTFM_API_KEY=YourAPIKeyHere
-LASTFM_USER=YourUsernameHere
+LISTENBRAINZ_TOKEN=YourAPIKey
+LISTENBRAINZ_USER=YourUsername
 ```
 6. To run
 ```
@@ -116,9 +113,9 @@ node dev.js
 2. Upload your fork to the vercel via github.
 3. Put two enviornmental variable 
 ```
-LASTFM_API_KEY=YourAPIKeyHere
-AND
-LASTFM_USER=YourUsernameHere
+LISTENBRAINZ_TOKEN=YourAPIKey
+LISTENBRAINZ_USER=YourUsername
+
 ```
 4. Deploy the project
 5. copy the domain
@@ -126,7 +123,7 @@ LASTFM_USER=YourUsernameHere
 ```md
 ![Now Playing](https://your-domain.vercel.app/api/index)
 ```
->with your domain link instead of this.
+> with your domain link instead of this.
 
 ---
 
@@ -136,8 +133,8 @@ LASTFM_USER=YourUsernameHere
 - ~~Return a string~~
 - ~~Link last.fm api~~
 - ~~simple svg~~
+- ~~Cross-platform support (Windows)~~
 - Custom default album artwork
-- Cross-platform support (Windows)
 - Unify local and server logic
 - Dynamic album picture
 - Background Gradient taking accent color from album picture
